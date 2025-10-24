@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunidad - JoyBet Arcade</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1b2838; 
+            color: #c7d5e0; 
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Cabecera (Barra de Navegación) */
+        #header-bar {
+            background-color: #171a21; 
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #header-bar a {
+            color: #c7d5e0;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        #header-bar a:hover {
+            color: #ffffff;
+        }
+        .logo-text {
+            color: #FFD700; 
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        /* Contenedor Principal */
+        #main-content {
+            padding: 40px 10%; 
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        h1 {
+            color: #ffffff;
+            font-size: 2.2em;
+            border-bottom: 2px solid #98FF98; /* Línea de color de acento */
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        /* Bloques de Interacción */
+        .community-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .community-block {
+            flex: 1; /* Ocupa el mismo espacio que el otro bloque */
+            min-width: 300px;
+            background-color: #2a475e;
+            padding: 25px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #335472;
+        }
+        .community-block h2 {
+            color: #98FF98;
+            margin-top: 0;
+            border-bottom: 1px dashed #98FF98;
+            padding-bottom: 10px;
+        }
+        
+        /* Estilo de los botones de Redes/Discord */
+        .social-link {
+            display: block;
+            margin: 15px 0;
+            padding: 12px;
+            background-color: #6A0DAD;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+        .social-link:hover {
+            background-color: #8a3dbb;
+        }
+
+        /* Pie de página (Créditos) */
+        .footer-credits {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #8f98a0;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header-bar">
+        <div class="logo-text">JOYBET ARCADE</div>
+        <nav>
+            <a href="index.html">TIENDA (INICIO)</a>
+            <a href="catalog.html">CATÁLOGO</a>
+            <a href="community.html" style="color: white; border-bottom: 2px solid #FFD700;">COMUNIDAD</a>
+            <a href="about.html">ESTUDIO</a>
+        </nav>
+        <div style="font-size: 14px; color: #66c0f4;">RAZFARFA | JUEGOS GRATIS</div>
+    </div>
+
+    <div id="main-content">
+        
+        <h1>Únete a la Comunidad de JoyBet Arts</h1>
+        <p>
+            Tus ideas son la clave para mejorar nuestros prototipos. ¡Ayúdanos a evolucionar la <strong>jugabilidad pura</strong>!
+        </p>
+        
+        <div class="community-container">
+            
+            <div class="community-block">
+                <h2>PROTO-FEEDBACK & BUGS</h2>
+                <p>
+                    ¿Encontraste un error de código o tienes una sugerencia brillante para una nueva mecánica? 
+                    Tu informe de prueba es esencial.
+                </p>
+                <a href="https://forms.gle/XXXXXXX" class="social-link" target="_blank">REPORTAR BUG / SUGERIR IDEA</a>
+                
+                <p style="margin-top: 30px; font-style: italic;">
+                    Nota: ¡Sé específico! Incluye el nombre del prototipo y tu navegador.
+                </p>
+            </div>
+
+            <div class="community-block">
+                <h2>CHATEA CON EL ESTUDIO</h2>
+                <p>
+                    Únete a nuestro servidor de Discord para hablar directamente con 
+                    **RazFarFa** y el equipo de **JoyBet Arts** sobre nuestros proyectos.
+                </p>
+                <a href="https://discord.gg/joybetarts" class="social-link" target="_blank">DISCORD DE JOYBET ARTS</a>
+
+                <p style="margin-top: 30px;">Síguenos en redes:</p>
+                <div style="display: flex; justify-content: space-around; font-size: 24px;">
+                    <a href="#" style="color: #c7d5e0;">T</a> <a href="#" style="color: #c7d5e0;">F</a> <a href="#" style="color: #c7d5e0;">R</a> </div>
+            </div>
+
+        </div>
+
+        <h3 style="margin-top: 50px; color: #66c0f4; border-bottom: 1px solid #66c0f4; padding-bottom: 5px;">NOTICIAS RECIENTES</h3>
+        <p>
+            [Aquí iría un bloque de noticias simple, por ejemplo, los últimos 3 posts de un blog o las notas de actualización del prototipo más reciente.]
+        </p>
+
+    </div>
+
+    <div class="footer-credits">
+        <p>
+            Desarrollado por <strong>JoyBet Arts</strong> y <strong>RazFarFa</strong>.
+            <br>
+            Apostamos por el arte de la jugabilidad. | Todos los juegos son Freeware.
+            <br>
+            Copyright &copy; <span id="year">2025</span>.
+        </p>
+    </div>
+    
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

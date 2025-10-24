@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - JoyBet Arcade</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1b2838; 
+            color: #c7d5e0; 
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Cabecera (Barra de Navegación) */
+        #header-bar {
+            background-color: #171a21; 
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #header-bar a {
+            color: #c7d5e0;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        #header-bar a:hover {
+            color: #ffffff;
+        }
+        .logo-text {
+            color: #FFD700; 
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        /* Contenedor Principal */
+        #main-content {
+            padding: 40px 10%; 
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        h1 {
+            color: #ffffff;
+            font-size: 2.2em;
+            border-bottom: 2px solid #FFD700; 
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        /* Estilos para el Bloque de Juegos Recientes */
+        .recent-games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .game-card {
+            background-color: #2a475e;
+            border-radius: 5px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #c7d5e0;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+        }
+        .game-card-image {
+            width: 100%;
+            height: 150px;
+            background-color: #1c2e42;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2em;
+        }
+        .game-card-content {
+            padding: 15px;
+        }
+        .game-card-content h3 {
+            color: #ffffff;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        .game-card-content p {
+            font-size: 0.9em;
+            color: #8f98a0;
+            margin-bottom: 10px;
+        }
+        .price {
+            display: block;
+            /* Cambiamos el color para indicar que no está disponible por defecto */
+            color: #f45d5d; 
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 5px;
+        }
+        .price.available {
+            color: #98FF98; /* Verde para disponible */
+        }
+        
+        /* Bloque de Comunidad (Nuevo Destacado) */
+        .community-promo {
+            background-color: #171a21;
+            padding: 25px;
+            margin-top: 40px;
+            border-radius: 5px;
+            border-left: 5px solid #6A0DAD; 
+        }
+        .community-promo h2 {
+            color: #66c0f4;
+            margin-top: 0;
+        }
+        .community-promo a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Pie de página (Créditos) */
+        .footer-credits {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #8f98a0;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div id="header-bar">
+        <div class="logo-text">JOYBET ARCADE</div>
+        <nav>
+            <a href="index.html" style="color: white; border-bottom: 2px solid #FFD700;">TIENDA (INICIO)</a>
+            <a href="catalog.html">CATÁLOGO</a>
+            <a href="community.html">COMUNIDAD</a>
+            <a href="about.html">ESTUDIO</a>
+        </nav>
+        <div style="font-size: 14px; color: #66c0f4;">RAZFARFA | JUEGOS GRATIS</div>
+    </div>
+    
+    <div id="main-content">
+        
+        <h1>JoyBet Arcade: Pruebas de Jugabilidad Pura</h1>
+        <p>
+            Bienvenido a nuestro centro de prototipos. Aquí apostamos por la innovación en mecánicas de juego. 
+            Todos nuestros proyectos son **Freeware** y están listos para jugar en tu navegador.
+        </p>
+
+        <div class="community-promo">
+            <h2>¡Dos Prototipos Jugables: PROJECTO: FANTASÍA y Sombras Del Asilo!</h2>
+            <p>
+                Ambos prototipos ya están en el catálogo. Únete a nuestro <a href="community.html">servidor de Discord</a> 
+                y reporta errores o sugiere nuevas mecánicas.
+            </p>
+        </div>
+        
+        <h2 style="color: #66c0f4; border-bottom: 1px solid #2a475e; padding-bottom: 10px; margin-top: 40px;">
+            ÚLTIMOS PROTOTIPOS
+        </h2>
+        
+        <div class="recent-games-grid">
+            
+            <a href="fantasia.html" class="game-card">
+                <div class="game-card-image" style="background-color: #0b4f3b;">
+                    PROJECTO: FANTASÍA
+                </div>
+                <div class="game-card-content">
+                    <h3>PROJECTO: FANTASÍA</h3>
+                    <p>RPG de gestión de moral y exploración. Mantén la cordura de tu grupo.</p>
+                    <span class="price available">JUGAR GRATIS</span>
+                </div>
+            </a>
+
+            <a href="Sombras Del Asilo.html" class="game-card">
+                <div class="game-card-image" style="background-color: #4a195f;">
+                    SOMBRAS DEL ASILO
+                </div>
+                <div class="game-card-content">
+                    <h3>Sombras Del Asilo</h3>
+                    <p>Terror psicológico por turnos. La cordura es tu recurso más limitado.</p>
+                    <span class="price available">JUGAR GRATIS</span>
+                </div>
+            </a>
+            
+            <a href="#" class="game-card">
+                <div class="game-card-image">
+                    ESTRATEGIA TEMPORAL V.1
+                </div>
+                <div class="game-card-content">
+                    <h3>Estrategia Temporal V.1</h3>
+                    <p>Un desafiante juego de estrategia basado en la manipulación del tiempo.</p>
+                    <span class="price">Aún no disponible</span>
+                </div>
+            </a>
+            
+            <a href="catalog.html" class="game-card" style="border: 2px dashed #335472; background-color: #171a21;">
+                <div class="game-card-image" style="background-color: transparent; color: #66c0f4;">
+                    + VER MÁS PROTOTIPOS
+                </div>
+                <div class="game-card-content">
+                    <h3>Explora el Catálogo</h3>
+                    <p>Descubre todos los experimentos de JoyBet Arts.</p>
+                    <span class="price available">IR AL CATÁLOGO</span>
+                </div>
+            </a>
+
+        </div>
+        
+    </div>
+    <div class="footer-credits">
+        <p>
+            Desarrollado por <strong>JoyBet Arts</strong> y <strong>RazFarFa</strong>.
+            <br>
+            Apostamos por el arte de la jugabilidad. | Todos los juegos son Freeware.
+            <br>
+            Copyright &copy; <span id="year">2025</span>.
+        </p>
+    </div>
+    
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

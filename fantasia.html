@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECTO: FANTASÍA</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #fdbb2d;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            color: #fdbb2d;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background-color: rgba(30, 30, 60, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .moral-container {
+            flex: 1;
+            margin-right: 20px;
+        }
+        
+        .moral-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .moral-bar {
+            height: 25px;
+            background-color: #333;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .moral-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to right, #b21f1f, #fdbb2d, #1a6c1a);
+            transition: width 0.5s ease;
+        }
+        
+        .moral-value {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+        }
+        
+        .stats {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+        
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .map-container {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 40px);
+            grid-template-rows: repeat(10, 40px);
+            gap: 2px;
+            background-color: #2a2a5a;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .cell {
+            width: 40px;
+            height: 40px;
+            background-color: #3a3a7a;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+            position: relative;
+        }
+        
+        .cell:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(253, 187, 45, 0.7);
+            z-index: 10;
+        }
+        
+        .cell.danger {
+            background-color: #b21f1f;
+        }
+        
+        .cell.rest {
+            background-color: #1a6c1a;
+        }
+        
+        .cell.escape {
+            background-color: #fdbb2d;
+            animation: pulse 2s infinite;
+        }
+        
+        .cell.visited {
+            opacity: 0.7;
+        }
+        
+        .cell.player {
+            background-color: #4a4aaa;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            z-index: 5;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(to bottom, #fdbb2d, #b21f1f);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .message-box {
+            width: 100%;
+            min-height: 80px;
+            background-color: rgba(30, 30, 60, 0.8);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #fdbb2d;
+        }
+        
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: rgba(30, 30, 60, 0.8);
+            border-radius: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .game-over, .victory {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            text-align: center;
+        }
+        
+        .game-over h2, .victory h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #b21f1f;
+        }
+        
+        .victory h2 {
+            color: #fdbb2d;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 600px) {
+            .map-grid {
+                grid-template-columns: repeat(10, 30px);
+                grid-template-rows: repeat(10, 30px);
+            }
+            
+            .cell {
+                width: 30px;
+                height: 30px;
+                font-size: 1.2rem;
+            }
+            
+            .game-info {
+                flex-direction: column;
+            }
+            
+            .moral-container {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PROJECTO: FANTASÍA</h1>
+            <p class="subtitle">Gestiona la moral de tu grupo en esta peligrosa aventura</p>
+        </header>
+        
+        <div class="game-info">
+            <div class="moral-container">
+                <div class="moral-label">
+                    <span>Moral del Grupo:</span>
+                    <span id="moral-value">100%</span>
+                </div>
+                <div class="moral-bar">
+                    <div class="moral-fill" id="moral-fill" style="width: 100%;"></div>
+                    <div class="moral-value" id="moral-text">100%</div>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span>Movimientos:</span>
+                    <span id="moves">0</span>
+                </div>
+                <div class="stat">
+                    <span>Casillas exploradas:</span>
+                    <span id="explored">0/100</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <div class="map-container">
+                <div class="map-grid" id="map-grid">
+                    <!-- El mapa se generará con JavaScript -->
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="reset-btn">Reiniciar Juego</button>
+                <button id="hint-btn">Mostrar Pistas</button>
+            </div>
+            
+            <div class="message-box">
+                <p class="message" id="game-message">Bienvenido a PROJECTO: FANTASÍA. Tu objetivo es encontrar el punto de escape manteniendo la moral de tu grupo por encima de 0%. Explora el mapa haciendo clic en las casillas adyacentes a tu posición.</p>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #4a4aaa;"></div>
+                    <span>Tu Grupo</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #fdbb2d;"></div>
+                    <span>Punto de Escape</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #b21f1f;"></div>
+                    <span>Peligro (-20% Moral)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #1a6c1a;"></div>
+                    <span>Descanso (+10% Moral)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="game-over hidden" id="game-over">
+        <h2>¡GAME OVER!</h2>
+        <p>La moral de tu grupo ha caído a 0% y se han dispersado.</p>
+        <button id="restart-btn">Jugar de Nuevo</button>
+    </div>
+    
+    <div class="victory hidden" id="victory">
+        <h2>¡VICTORIA!</h2>
+        <p>Has encontrado el punto de escape con éxito.</p>
+        <p id="victory-stats"></p>
+        <button id="play-again-btn">Jugar de Nuevo</button>
+    </div>
+
+    <script>
+        // Configuración del juego
+        const GRID_SIZE = 10;
+        const TOTAL_CELLS = GRID_SIZE * GRID_SIZE;
+        const DANGER_CELLS = 15;
+        const REST_CELLS = 10;
+        const ESCAPE_CELL = 1;
+        
+        // Estado del juego
+        let gameState = {
+            moral: 100,
+            moves: 0,
+            explored: 0,
+            playerPosition: { x: 0, y: 0 },
+            escapePosition: { x: 0, y: 0 },
+            visitedCells: new Set(),
+            gameOver: false,
+            victory: false,
+            showHints: false
+        };
+        
+        // Elementos del DOM
+        const mapGrid = document.getElementById('map-grid');
+        const moralValue = document.getElementById('moral-value');
+        const moralFill = document.getElementById('moral-fill');
+        const moralText = document.getElementById('moral-text');
+        const movesElement = document.getElementById('moves');
+        const exploredElement = document.getElementById('explored');
+        const gameMessage = document.getElementById('game-message');
+        const resetBtn = document.getElementById('reset-btn');
+        const hintBtn = document.getElementById('hint-btn');
+        const gameOverScreen = document.getElementById('game-over');
+        const victoryScreen = document.getElementById('victory');
+        const restartBtn = document.getElementById('restart-btn');
+        const playAgainBtn = document.getElementById('play-again-btn');
+        
+        // Inicializar el juego
+        function initGame() {
+            // Reiniciar estado del juego
+            gameState = {
+                moral: 100,
+                moves: 0,
+                explored: 0,
+                playerPosition: { x: 0, y: 0 },
+                escapePosition: { x: 0, y: 0 },
+                visitedCells: new Set(),
+                gameOver: false,
+                victory: false,
+                showHints: false
+            };
+            
+            // Limpiar el mapa
+            mapGrid.innerHTML = '';
+            
+            // Generar posiciones aleatorias para peligros, descansos y escape
+            const positions = generateRandomPositions();
+            
+            // Crear el mapa
+            createMap(positions);
+            
+            // Actualizar la interfaz
+            updateUI();
+            
+            // Ocultar pantallas de fin de juego
+            gameOverScreen.classList.add('hidden');
+            victoryScreen.classList.add('hidden');
+            
+            // Mostrar mensaje inicial
+            gameMessage.textContent = "Bienvenido a PROJECTO: FANTASÍA. Tu objetivo es encontrar el punto de escape manteniendo la moral de tu grupo por encima de 0%. Explora el mapa haciendo clic en las casillas adyacentes a tu posición.";
+        }
+        
+        // Generar posiciones aleatorias para los elementos del mapa
+        function generateRandomPositions() {
+            const positions = {
+                dangers: [],
+                rests: [],
+                escape: null
+            };
+            
+            // Generar todas las posiciones posibles
+            const allPositions = [];
+            for (let x = 0; x < GRID_SIZE; x++) {
+                for (let y = 0; y < GRID_SIZE; y++) {
+                    allPositions.push({ x, y });
+                }
+            }
+            
+            // Eliminar la posición inicial del jugador (0,0)
+            const startIndex = allPositions.findIndex(pos => pos.x === 0 && pos.y === 0);
+            if (startIndex !== -1) {
+                allPositions.splice(startIndex, 1);
+            }
+            
+            // Mezclar las posiciones
+            shuffleArray(allPositions);
+            
+            // Asignar posiciones para peligros
+            for (let i = 0; i < DANGER_CELLS; i++) {
+                positions.dangers.push(allPositions.pop());
+            }
+            
+            // Asignar posiciones para descansos
+            for (let i = 0; i < REST_CELLS; i++) {
+                positions.rests.push(allPositions.pop());
+            }
+            
+            // Asignar posición de escape
+            positions.escape = allPositions.pop();
+            
+            return positions;
+        }
+        
+        // Crear el mapa
+        function createMap(positions) {
+            // Guardar la posición de escape
+            gameState.escapePosition = positions.escape;
+            
+            // Crear las celdas del mapa
+            for (let y = 0; y < GRID_SIZE; y++) {
+                for (let x = 0; x < GRID_SIZE; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.dataset.x = x;
+                    cell.dataset.y = y;
+                    
+                    // Verificar el tipo de celda
+                    if (x === gameState.playerPosition.x && y === gameState.playerPosition.y) {
+                        cell.classList.add('player');
+                        cell.textContent = '👥';
+                        gameState.visitedCells.add(`${x},${y}`);
+                    } else if (positions.escape.x === x && positions.escape.y === y) {
+                        cell.classList.add('escape');
+                        cell.textContent = '🚪';
+                    } else if (positions.dangers.some(danger => danger.x === x && danger.y === y)) {
+                        cell.classList.add('danger');
+                        cell.textContent = '⚔️';
+                    } else if (positions.rests.some(rest => rest.x === x && rest.y === y)) {
+                        cell.classList.add('rest');
+                        cell.textContent = '🛏️';
+                    } else {
+                        cell.textContent = '🌲';
+                    }
+                    
+                    // Añadir evento de clic
+                    cell.addEventListener('click', () => handleCellClick(x, y));
+                    
+                    mapGrid.appendChild(cell);
+                }
+            }
+        }
+        
+        // Manejar clic en una celda
+        function handleCellClick(x, y) {
+            // Verificar si el juego ha terminado
+            if (gameState.gameOver || gameState.victory) return;
+            
+            // Verificar si la celda es adyacente a la posición actual del jugador
+            const isAdjacent = 
+                (Math.abs(x - gameState.playerPosition.x) === 1 && y === gameState.playerPosition.y) ||
+                (Math.abs(y - gameState.playerPosition.y) === 1 && x === gameState.playerPosition.x);
+            
+            if (!isAdjacent) {
+                gameMessage.textContent = "Solo puedes moverte a casillas adyacentes a tu posición actual.";
+                return;
+            }
+            
+            // Verificar si la celda ya ha sido visitada
+            if (gameState.visitedCells.has(`${x},${y}`)) {
+                gameMessage.textContent = "Ya has explorado esta casilla.";
+                return;
+            }
+            
+            // Mover al jugador
+            movePlayer(x, y);
+        }
+        
+        // Mover al jugador a una nueva posición
+        function movePlayer(x, y) {
+            // Actualizar posición anterior
+            const prevX = gameState.playerPosition.x;
+            const prevY = gameState.playerPosition.y;
+            const prevCell = document.querySelector(`.cell[data-x="${prevX}"][data-y="${prevY}"]`);
+            prevCell.classList.remove('player');
+            prevCell.textContent = '';
+            
+            // Actualizar nueva posición
+            gameState.playerPosition = { x, y };
+            const newCell = document.querySelector(`.cell[data-x="${x}"][data-y="${y}"]`);
+            newCell.classList.add('player', 'visited');
+            newCell.textContent = '👥';
+            
+            // Marcar como visitada
+            gameState.visitedCells.add(`${x},${y}`);
+            
+            // Incrementar movimientos y exploración
+            gameState.moves++;
+            gameState.explored = gameState.visitedCells.size;
+            
+            // Verificar tipo de celda y aplicar efecto
+            if (newCell.classList.contains('danger')) {
+                gameState.moral = Math.max(0, gameState.moral - 20);
+                gameMessage.textContent = "¡Has encontrado un peligro! La moral del grupo disminuye en 20%.";
+            } else if (newCell.classList.contains('rest')) {
+                gameState.moral = Math.min(100, gameState.moral + 10);
+                gameMessage.textContent = "Has encontrado un lugar de descanso. La moral del grupo aumenta en 10%.";
+            } else if (newCell.classList.contains('escape')) {
+                gameState.victory = true;
+                gameMessage.textContent = "¡Has encontrado el punto de escape! ¡Victoria!";
+                showVictoryScreen();
+                return;
+            } else {
+                gameMessage.textContent = "Exploras el área. No encuentras nada especial.";
+            }
+            
+            // Verificar si la moral llegó a 0
+            if (gameState.moral <= 0) {
+                gameState.gameOver = true;
+                gameMessage.textContent = "La moral de tu grupo ha caído a 0%. Se han dispersado y no puedes continuar.";
+                showGameOverScreen();
+                return;
+            }
+            
+            // Actualizar la interfaz
+            updateUI();
+        }
+        
+        // Actualizar la interfaz de usuario
+        function updateUI() {
+            // Actualizar moral
+            moralValue.textContent = `${gameState.moral}%`;
+            moralFill.style.width = `${gameState.moral}%`;
+            moralText.textContent = `${gameState.moral}%`;
+            
+            // Actualizar movimientos y exploración
+            movesElement.textContent = gameState.moves;
+            exploredElement.textContent = `${gameState.explored}/${TOTAL_CELLS}`;
+            
+            // Actualizar colores de la barra de moral según el valor
+            if (gameState.moral > 70) {
+                moralFill.style.background = "linear-gradient(to right, #1a6c1a, #fdbb2d)";
+            } else if (gameState.moral > 30) {
+                moralFill.style.background = "linear-gradient(to right, #fdbb2d, #b21f1f)";
+            } else {
+                moralFill.style.background = "#b21f1f";
+            }
+            
+            // Mostrar/ocultar pistas
+            if (gameState.showHints) {
+                showHints();
+            }
+        }
+        
+        // Mostrar pistas sobre la ubicación del escape
+        function showHints() {
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach(cell => {
+                const x = parseInt(cell.dataset.x);
+                const y = parseInt(cell.dataset.y);
+                
+                // Calcular distancia al escape
+                const distance = Math.abs(x - gameState.escapePosition.x) + Math.abs(y - gameState.escapePosition.y);
+                
+                // Añadir indicador visual de distancia
+                if (!cell.classList.contains('player') && !cell.classList.contains('visited')) {
+                    if (distance <= 3) {
+                        cell.style.boxShadow = '0 0 10px #fdbb2d';
+                    } else if (distance <= 6) {
+                        cell.style.boxShadow = '0 0 10px #b21f1f';
+                    }
+                }
+            });
+            
+            gameMessage.textContent = "Las pistas están activadas. Las casillas más brillantes están más cerca del punto de escape.";
+        }
+        
+        // Mostrar pantalla de Game Over
+        function showGameOverScreen() {
+            gameOverScreen.classList.remove('hidden');
+        }
+        
+        // Mostrar pantalla de Victoria
+        function showVictoryScreen() {
+            const victoryStats = document.getElementById('victory-stats');
+            victoryStats.textContent = `Completaste el juego en ${gameState.moves} movimientos, explorando ${gameState.explored} casillas con ${gameState.moral}% de moral restante.`;
+            victoryScreen.classList.remove('hidden');
+        }
+        
+        // Función auxiliar para mezclar un array (algoritmo Fisher-Yates)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        // Event Listeners
+        resetBtn.addEventListener('click', initGame);
+        restartBtn.addEventListener('click', initGame);
+        playAgainBtn.addEventListener('click', initGame);
+        
+        hintBtn.addEventListener('click', () => {
+            gameState.showHints = !gameState.showHints;
+            if (gameState.showHints) {
+                showHints();
+                hintBtn.textContent = "Ocultar Pistas";
+            } else {
+                // Restablecer estilos de las celdas
+                const cells = document.querySelectorAll('.cell');
+                cells.forEach(cell => {
+                    cell.style.boxShadow = '';
+                });
+                hintBtn.textContent = "Mostrar Pistas";
+                gameMessage.textContent = "Las pistas están desactivadas.";
+            }
+        });
+        
+        // Inicializar el juego al cargar la página
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>
